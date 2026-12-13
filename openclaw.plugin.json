@@ -1,0 +1,39 @@
+{
+  "id": "closed-loop-finalize-gate",
+  "name": "Closed Loop Finalize Gate",
+  "description": "Forces one or more revision passes when an OpenClaw agent tries to finalize partial work without verification, blocker context, or durable transfer state.",
+  "version": "0.1.0",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "maxRevisionAttempts": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5,
+        "default": 2
+      },
+      "requireVerificationForComplete": {
+        "type": "boolean",
+        "default": true
+      },
+      "enabledForCron": {
+        "type": "boolean",
+        "default": true
+      },
+      "enabledForDirect": {
+        "type": "boolean",
+        "default": true
+      },
+      "minBlockerAlternatives": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5,
+        "default": 2
+      }
+    }
+  }
+}
