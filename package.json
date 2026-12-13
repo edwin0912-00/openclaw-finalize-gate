@@ -1,5 +1,5 @@
 {
-  "name": "@airliner/openclaw-closed-loop-finalize-gate",
+  "name": "openclaw-closed-loop-finalize-gate",
   "version": "0.1.0",
   "type": "module",
   "description": "OpenClaw before_agent_finalize gate that revises premature partial final answers.",

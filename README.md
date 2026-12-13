@@ -2,13 +2,19 @@
 
 Native OpenClaw plugin using the `before_agent_finalize` hook to intercept premature final answers and request a bounded revision pass until the agent finishes with a valid terminal state.
 
+![Classifier output from four sample answers](docs/media/rules.png)
+
+*Output of the commands below, rendered from a local run on Node.js 23.11.0. All four replies are synthetic.*
+
 ## Accepted terminal states
 
-| Prefix | Required evidence |
+| Requested prefix | Required evidence |
 | --- | --- |
 | `COMPLETE:` | Fresh verification evidence (e.g., passing tests, lint, build, diagnostic) when `requireVerificationForComplete` is `true`. |
 | `BLOCKED:` | Concrete external, auth, approval, destructive, or network condition, at least `minBlockerAlternatives` (default `2`) tried safe alternatives, and an exact next condition. |
 | `TRANSFERRED:` | Durable pointer (`ledger`, `backlog`, `runlog`, or `next_update_by`) plus next step. |
+
+The prompt asks for a prefix. The ten patterns in [rules.js](rules.js) look for words anywhere in the response and cannot verify that an action took place. They include English and Ukrainian phrases, but JavaScript word boundaries can miss Cyrillic text. Use the English markers for predictable matching.
 
 Answers with partial-progress phrasing (`"I did part of it"`) or permission-seeking stops (`"I can continue if you want"`) fail the gate and trigger `{ action: "revise", retry: { instruction, idempotencyKey, maxAttempts } }`.
 
@@ -21,7 +27,7 @@ flowchart LR
 
 ## Example: run the rule suite and test synthetic verdicts
 
-Run from `openclaw-closed-loop-finalize-gate/`:
+Run in the repository root. The suite checks six classifications and one objective extraction.
 
 ```bash
 npm test
@@ -71,6 +77,12 @@ openclaw gateway restart
   "minBlockerAlternatives": 2
 }
 ```
+
+## Scope of verification
+
+The manifest declares OpenClaw 2026.5.7 or later. The local checks cover the rule functions and JavaScript syntax. They do not exercise a live gateway, SDK hook registration or a remote installation.
+
+The optional remote installer copies files into a dedicated plugin directory relative to the remote home by default. It enables conversation access and restarts the gateway. Review the script and permissions before running it.
 
 ## Files
 
