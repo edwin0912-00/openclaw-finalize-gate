@@ -79,3 +79,5 @@ openclaw gateway restart
 - `test-rules.mjs` — Node assertion suite (`npm test`).
 - `openclaw.plugin.json`, `package.json` — Plugin manifest, compatibility bounds (`>=2026.5.7`), and config schema.
 - `install-remote.sh` — Helper script for linking into a remote OpenClaw host.
+
+**Project maintainer** · [Edwin Novak](https://github.com/edwin0912-00) · [MIT as declared in the manifest](package.json). Existing contributor and third-party notices remain in effect.
