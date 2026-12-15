@@ -1,6 +1,6 @@
 # Closed Loop Finalize Gate
 
-Native OpenClaw plugin using the `before_agent_finalize` hook to intercept premature final answers and request a bounded revision pass until the agent finishes with a valid terminal state.
+A plugin for [OpenClaw](https://github.com/openclaw/openclaw), a self-hosted open-source AI assistant. It uses the native `before_agent_finalize` hook: it intercepts a premature final answer and requests a bounded revision pass until the agent ends with a valid terminal state.
 
 ![Classifier output from four sample answers](docs/media/rules.png)
 
